@@ -1,0 +1,28 @@
+// class CharacterFinder
+class CharacterFinder {
+    // initializing word variable
+    String word = "Programming";
+
+    // method to find character positions
+    void findCharacters() {
+        // finding first occurrence of 'g'
+        System.out.println("First occurrence of 'g': " + word.indexOf('g'));
+
+        // finding position of 'm'
+        System.out.println("Position of 'm': " + word.indexOf('m'));
+
+        // searching for 'z'
+        System.out.println("Position of 'z': " + word.indexOf('z'));
+    }
+}
+
+// main class
+public class Main {
+    public static void main(String[] args) {
+        // creating CharacterFinder object
+        CharacterFinder cf = new CharacterFinder();
+
+        // printing character positions
+        cf.findCharacters();
+    }
+}
