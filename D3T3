@@ -1,0 +1,24 @@
+// class TextConverter
+class TextConverter {
+    // initializing string variable
+    String message = "Welcome to Java Programming";
+
+    // method to convert and print messages
+    void convertText() {
+        // printing original, uppercase, and lowercase messages
+        System.out.println("Original: " + message);
+        System.out.println("Uppercase: " + message.toUpperCase());
+        System.out.println("Lowercase: " + message.toLowerCase());
+    }
+}
+
+// main class
+public class Main {
+    public static void main(String[] args) {
+        // creating TextConverter object
+        TextConverter tc = new TextConverter();
+
+        // displaying all results
+        tc.convertText();
+    }
+}
