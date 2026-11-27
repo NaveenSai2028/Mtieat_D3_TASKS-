@@ -1,0 +1,30 @@
+// class PasswordChecker
+class PasswordChecker {
+    // initializing password variables
+    String password = "Java@123";
+    String confirmPassword = "Java@123";
+
+    // method to check if passwords match
+    void checkPassword() {
+        if (password.equals(confirmPassword)) {
+            System.out.println("Password Matched");
+        } else {
+            System.out.println("Password Mismatch");
+        }
+    }
+}
+
+// main class
+public class Main {
+    public static void main(String[] args) {
+        // creating PasswordChecker object
+        PasswordChecker pc = new PasswordChecker();
+
+        // testing with matching passwords
+        pc.checkPassword();
+
+        // testing with non-matching passwords
+        pc.confirmPassword = "Java@456";
+        pc.checkPassword();
+    }
+}
