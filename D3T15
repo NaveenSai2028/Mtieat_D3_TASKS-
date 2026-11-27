@@ -1,0 +1,33 @@
+// class FileValidator
+class FileValidator {
+    // initializing fileName variable
+    String fileName = "student_report.pdf";
+
+    // method to validate file extension using endsWith()
+    void validateFile() {
+        if (fileName.endsWith(".pdf")) {
+            System.out.println("PDF File");
+        } else {
+            System.out.println("Different File Format");
+        }
+    }
+}
+
+// main class
+public class Main {
+    public static void main(String[] args) {
+        // creating FileValidator object
+        FileValidator fv = new FileValidator();
+
+        // testing with .pdf filename
+        fv.validateFile();
+
+        // testing with .jpg filename
+        fv.fileName = "profile_picture.jpg";
+        fv.validateFile();
+
+        // testing with .docx filename
+        fv.fileName = "resume.docx";
+        fv.validateFile();
+    }
+}
