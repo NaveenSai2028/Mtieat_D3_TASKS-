@@ -1,0 +1,29 @@
+// class WebsiteValidator
+class WebsiteValidator {
+    // initializing url variable
+    String url = "https://www.google.com";
+
+    // method to validate URL protocol using startsWith()
+    void validateUrl() {
+        if (url.startsWith("https://")) {
+            System.out.println("Secure Website URL");
+        } else {
+            System.out.println("Invalid Website Protocol");
+        }
+    }
+}
+
+// main class
+public class Main {
+    public static void main(String[] args) {
+        // creating WebsiteValidator object
+        WebsiteValidator wv = new WebsiteValidator();
+
+        // testing with HTTPS URL
+        wv.validateUrl();
+
+        // testing with HTTP URL
+        wv.url = "http://www.example.com";
+        wv.validateUrl();
+    }
+}
