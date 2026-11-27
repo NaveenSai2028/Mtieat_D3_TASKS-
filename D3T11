@@ -1,0 +1,29 @@
+// class InputCleaner
+class InputCleaner {
+    // initializing username variable with leading and trailing spaces
+    String username = " JavaDeveloper ";
+
+    // method to trim spaces and print details
+    void cleanInput() {
+        // printing original string length
+        System.out.println("Original length: " + username.length());
+
+        // removing leading and trailing spaces
+        String cleanedUsername = username.trim();
+
+        // printing cleaned string length and cleaned username
+        System.out.println("Cleaned length: " + cleanedUsername.length());
+        System.out.println("Cleaned username: '" + cleanedUsername + "'");
+    }
+}
+
+// main class
+public class Main {
+    public static void main(String[] args) {
+        // creating InputCleaner object
+        InputCleaner ic = new InputCleaner();
+
+        // testing input cleaning
+        ic.cleanInput();
+    }
+}
