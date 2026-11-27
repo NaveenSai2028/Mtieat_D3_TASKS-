@@ -1,0 +1,28 @@
+// class StudentDetails
+class StudentDetails {
+    // initializing details variable
+    String details = "Saran,22,Java,85";
+
+    // method to split and display student details
+    void displayDetails() {
+        // splitting the string by comma into a String array
+        String[] data = details.split(",");
+
+        // printing each value with appropriate labels
+        System.out.println("Name: " + data[0]);
+        System.out.println("Age: " + data[1]);
+        System.out.println("Course: " + data[2]);
+        System.out.println("Marks: " + data[3]);
+    }
+}
+
+// main class
+public class Main {
+    public static void main(String[] args) {
+        // creating StudentDetails object
+        StudentDetails sd = new StudentDetails();
+
+        // displaying all student details
+        sd.displayDetails();
+    }
+}
