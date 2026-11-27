@@ -1,0 +1,27 @@
+// class StudentName
+class StudentName {
+    // initializing string variable
+    String name = "Saran Velmurugan";
+
+    // method to display string details
+    void displayDetails() {
+        // printing total number of characters
+        System.out.println("Total characters: " + name.length());
+
+        // printing first, last, and fifth characters
+        System.out.println("First character: " + name.charAt(0));
+        System.out.println("Last character: " + name.charAt(name.length() - 1));
+        System.out.println("Fifth character: " + name.charAt(4));
+    }
+}
+
+// main class
+public class Main {
+    public static void main(String[] args) {
+        // creating StudentName object
+        StudentName s = new StudentName();
+
+        // displaying all results
+        s.displayDetails();
+    }
+}
