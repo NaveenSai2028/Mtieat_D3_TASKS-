@@ -1,0 +1,33 @@
+// class InputValidator
+class InputValidator {
+    // initializing userInput variable with spaces
+    String userInput = " ";
+
+    // method to validate input using isBlank()
+    void validateInput() {
+        if (userInput.isBlank()) {
+            System.out.println("Invalid Input");
+        } else {
+            System.out.println("Valid Input");
+        }
+    }
+}
+
+// main class
+public class Main {
+    public static void main(String[] args) {
+        // creating InputValidator object
+        InputValidator iv = new InputValidator();
+
+        // testing with spaces
+        iv.validateInput();
+
+        // testing with an empty string
+        iv.userInput = "";
+        iv.validateInput();
+
+        // testing with a valid text input
+        iv.userInput = "Naveen";
+        iv.validateInput();
+    }
+}
