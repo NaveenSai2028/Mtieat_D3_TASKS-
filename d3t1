@@ -1,0 +1,36 @@
+// main class
+public class Main {
+    public static void main(String[] args) {
+        String str = "Hello Java";
+
+        // 1. find length of string
+        System.out.println("Length: " + str.length());
+
+        // 2. convert into uppercase and lowercase
+        System.out.println("Uppercase: " + str.toUpperCase());
+        System.out.println("Lowercase: " + str.toLowerCase());
+
+        // 3. count number of characters in string (excluding spaces)
+        int count = 0;
+        for (int i = 0; i < str.length(); i++) {
+            if (str.charAt(i) != ' ') {
+                count++;
+            }
+        }
+        System.out.println("Character count: " + count);
+
+        // 4. print each character separately
+        System.out.println("Characters:");
+        for (int i = 0; i < str.length(); i++) {
+            System.out.println(str.charAt(i));
+        }
+
+        // 5. check whether two strings are equal
+        String str2 = "Hello Java";
+        if (str.equals(str2)) {
+            System.out.println("Strings are equal");
+        } else {
+            System.out.println("Strings are not equal");
+        }
+    }
+}
