@@ -1,0 +1,30 @@
+// class TextEditor
+class TextEditor {
+    // initializing sentence variable
+    String sentence = "I love Python Programming";
+
+    // method to replace text and print results
+    void editText() {
+        // printing original sentence
+        System.out.println("Original: " + sentence);
+
+        // replacing "Python" with "Java"
+        String modifiedWord = sentence.replace("Python", "Java");
+        System.out.println("After word replacement: " + modifiedWord);
+
+        // replacing all occurrences of 'o' with '0'
+        String modifiedChar = sentence.replace('o', '0');
+        System.out.println("After character replacement: " + modifiedChar);
+    }
+}
+
+// main class
+public class Main {
+    public static void main(String[] args) {
+        // creating TextEditor object
+        TextEditor te = new TextEditor();
+
+        // displaying replacement results
+        te.editText();
+    }
+}
