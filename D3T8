@@ -1,0 +1,27 @@
+// class WordAnalyzer
+class WordAnalyzer {
+    // initializing word variable
+    String word = "banana";
+
+    // method to find and compare character occurrences
+    void analyzeWord() {
+        // finding first and last occurrences of 'a'
+        System.out.println("First occurrence of 'a': " + word.indexOf('a'));
+        System.out.println("Last occurrence of 'a': " + word.lastIndexOf('a'));
+
+        // finding first and last occurrences of 'n'
+        System.out.println("First occurrence of 'n': " + word.indexOf('n'));
+        System.out.println("Last occurrence of 'n': " + word.lastIndexOf('n'));
+    }
+}
+
+// main class
+public class Main {
+    public static void main(String[] args) {
+        // creating WordAnalyzer object
+        WordAnalyzer wa = new WordAnalyzer();
+
+        // printing first and last occurrence positions
+        wa.analyzeWord();
+    }
+}
