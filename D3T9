@@ -1,0 +1,28 @@
+// class NameExtractor
+class NameExtractor {
+    // initializing fullName variable
+    String fullName = "Java Full Stack Developer";
+
+    // method to extract and print words using substring
+    void extractWords() {
+        // extracting "Java"
+        System.out.println(fullName.substring(0, 4));
+
+        // extracting "Full"
+        System.out.println(fullName.substring(5, 9));
+
+        // extracting remaining text
+        System.out.println(fullName.substring(10));
+    }
+}
+
+// main class
+public class Main {
+    public static void main(String[] args) {
+        // creating NameExtractor object
+        NameExtractor ne = new NameExtractor();
+
+        // printing extracted words
+        ne.extractWords();
+    }
+}
