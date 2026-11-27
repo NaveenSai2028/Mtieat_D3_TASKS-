@@ -1,0 +1,29 @@
+// class FormValidator
+class FormValidator {
+    // initializing name variable as empty string
+    String name = "";
+
+    // method to validate name using isEmpty()
+    void validateName() {
+        if (name.isEmpty()) {
+            System.out.println("Name is required");
+        } else {
+            System.out.println("Name submitted successfully");
+        }
+    }
+}
+
+// main class
+public class Main {
+    public static void main(String[] args) {
+        // creating FormValidator object
+        FormValidator fv = new FormValidator();
+
+        // testing with empty string
+        fv.validateName();
+
+        // testing with a valid name
+        fv.name = "Naveen";
+        fv.validateName();
+    }
+}
