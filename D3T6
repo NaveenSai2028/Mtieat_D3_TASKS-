@@ -1,0 +1,40 @@
+// class EmailChecker
+class EmailChecker {
+    // initializing email variable
+    String email = "student@gmail.com";
+
+    // method to check email details
+    void checkEmail() {
+        // checking if email contains "@"
+        if (email.contains("@")) {
+            System.out.println("Email contains '@'");
+        } else {
+            System.out.println("Email does not contain '@'");
+        }
+
+        // checking if email contains "gmail"
+        if (email.contains("gmail")) {
+            System.out.println("Email is a Gmail address");
+        } else {
+            System.out.println("Email is not a Gmail address");
+        }
+    }
+}
+
+// main class
+public class Main {
+    public static void main(String[] args) {
+        // creating EmailChecker object
+        EmailChecker ec = new EmailChecker();
+
+        // testing with default email
+        ec.checkEmail();
+
+        // testing with different email addresses
+        ec.email = "naveen@yahoo.com";
+        ec.checkEmail();
+
+        ec.email = "invalidemail.com";
+        ec.checkEmail();
+    }
+}
