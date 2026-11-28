@@ -1,0 +1,19 @@
+public class WordAnalyzer {
+    String word = "banana";
+
+    public void analyzeWord() {
+        int firstA = word.indexOf('a');
+        int lastA = word.lastIndexOf('a');
+
+        int firstN = word.indexOf('n');
+        int lastN = word.lastIndexOf('n');
+
+        System.out.println("Character 'a' -> First index: " + firstA + ", Last index: " + lastA);
+        System.out.println("Character 'n' -> First index: " + firstN + ", Last index: " + lastN);
+    }
+
+    public static void main(String[] args) {
+        WordAnalyzer analyzer = new WordAnalyzer();
+        analyzer.analyzeWord();
+    }
+}
