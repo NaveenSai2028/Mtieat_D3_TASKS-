@@ -1,0 +1,57 @@
+import java.util.Scanner;
+
+public class AppointmentBooking {
+    String patientName = "Rahul";
+    int age = 25;
+    String appointmentTime = "10:30 AM";
+    String[] availableSlots = {"09:00 AM", "10:30 AM", "12:00 PM"};
+
+    public void bookAppointment(String name, int patientAge, int slotPosition) {
+        this.patientName = name;
+        this.age = patientAge;
+
+        try {
+            // Check patientName length (throws NullPointerException if null)
+            int nameLength = this.patientName.length();
+
+            // Validate age
+            if (this.age <= 0) {
+                throw new IllegalArgumentException("Age must be greater than zero.");
+            }
+
+            // Retrieve slot using array index (throws ArrayIndexOutOfBoundsException if invalid)
+            String selectedSlot = this.availableSlots[slotPosition];
+
+            System.out.println("Patient: " + this.patientName + " (Length: " + nameLength + "), Age: " + this.age);
+            System.out.println("Selected Slot: " + selectedSlot + " (Default Time: " + this.appointmentTime + ")");
+            System.out.println("Appointment Booked Successfully");
+
+        } catch (NullPointerException e) {
+            System.out.println("Error: Patient information is missing.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: Invalid age - " + e.getMessage());
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Error: Invalid appointment slot position.");
+        } finally {
+            System.out.println("Appointment Booking Process Completed\n");
+        }
+    }
+
+    public static void main(String[] args) {
+        AppointmentBooking booking = new AppointmentBooking();
+        Scanner scanner = new Scanner(System.in);
+
+        // User input prompt
+        System.out.print("Enter an appointment slot position (0-2): ");
+        int userSlot = scanner.nextInt();
+        booking.bookAppointment(booking.patientName, booking.age, userSlot);
+
+        // Test cases
+        booking.bookAppointment("Rahul", 25, 1);
+        booking.bookAppointment(null, 25, 1);
+        booking.bookAppointment("Rahul", -5, 1);
+        booking.bookAppointment("Rahul", 25, 5);
+
+        scanner.close();
+    }
+}
