@@ -1,0 +1,22 @@
+public class ATM {
+    double balance = 10000;
+    double withdrawalAmount = 0;
+
+    public void withdraw(double amount) {
+        this.withdrawalAmount = amount;
+        try {
+            // Integer division triggers ArithmeticException when withdrawalAmount is 0
+            int count = (int) balance / (int) withdrawalAmount;
+            System.out.println("Withdrawal amount: " + withdrawalAmount + " -> Possible withdrawals: " + count);
+        } catch (ArithmeticException e) {
+            System.out.println("Invalid withdrawal amount");
+        }
+    }
+
+    public static void main(String[] args) {
+        ATM atm = new ATM();
+        atm.withdraw(1000);
+        atm.withdraw(500);
+        atm.withdraw(0);
+    }
+}
