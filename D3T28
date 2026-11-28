@@ -1,0 +1,26 @@
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class StudentMarks {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        try {
+            System.out.print("Enter marks for three subjects: ");
+            int mark1 = scanner.nextInt();
+            int mark2 = scanner.nextInt();
+            int mark3 = scanner.nextInt();
+
+            int total = mark1 + mark2 + mark3;
+            double average = total / 3.0;
+
+            System.out.println("Total Marks: " + total);
+            System.out.println("Average Marks: " + average);
+        } catch (InputMismatchException e) {
+            System.out.println("Please enter numeric marks only");
+        } finally {
+            scanner.close();
+        }
+    }
+}
+```[cite: 25]
