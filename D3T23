@@ -1,0 +1,33 @@
+import java.util.Scanner;
+
+public class ShoppingCart {
+    String[] products = {"Laptop", "Mobile", "Headphones", "Keyboard", "Mouse"};
+
+    public void selectProduct(int index) {
+        try {
+            System.out.println("Position " + index + " -> Selected product: " + products[index]);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Position " + index + " -> Invalid product position! Please enter an index between 0 and 4.");
+        }
+    }
+
+    public static void main(String[] args) {
+        ShoppingCart cart = new ShoppingCart();
+        Scanner scanner = new Scanner(System.in);
+
+        // Ask user to enter a product position
+        System.out.print("Enter a product position (0-4): ");
+        int userIndex = scanner.nextInt();
+        cart.selectProduct(userIndex);
+
+        // Test cases: 1, 3, 5, 0, and 8
+        System.out.println("\nRunning test cases:");
+        int[] testPositions = {1, 3, 5, 0, 8};
+        for (int pos : testPositions) {
+            cart.selectProduct(pos);
+        }
+
+        scanner.close();
+    }
+}
+```[cite: 25]
