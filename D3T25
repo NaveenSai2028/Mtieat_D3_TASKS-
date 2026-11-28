@@ -1,0 +1,24 @@
+public class OnlinePayment {
+    String paymentAmount = "2500";
+
+    public void processPayment(String amount) {
+        this.paymentAmount = amount;
+        try {
+            double convertedAmount = Double.parseDouble(paymentAmount);
+            System.out.println("Input: \"" + paymentAmount + "\" -> Converted payment amount: " + convertedAmount);
+        } catch (NumberFormatException e) {
+            System.out.println("Input: \"" + paymentAmount + "\" -> Invalid payment amount");
+        }
+    }
+
+    public static void main(String[] args) {
+        OnlinePayment payment = new OnlinePayment();
+
+        // Test values: "2500", "1500.50", "abc", and "25xyz"
+        String[] testValues = {"2500", "1500.50", "abc", "25xyz"};
+        for (String val : testValues) {
+            payment.processPayment(val);
+        }
+    }
+}
+```[cite: 25]
