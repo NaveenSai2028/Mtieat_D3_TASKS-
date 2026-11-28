@@ -1,0 +1,22 @@
+public class EmployeeSalary {
+    public void setSalary(double salary) {
+        if (salary <= 0) {
+            throw new IllegalArgumentException("Salary must be greater than zero");
+        }
+        System.out.println("Employee Salary: ₹" + salary);
+    }
+
+    public static void main(String[] args) {
+        EmployeeSalary emp = new EmployeeSalary();
+
+        // Test salaries: 25000, 50000, 0, and -1000
+        double[] testSalaries = {25000, 50000, 0, -1000};
+        for (double s : testSalaries) {
+            try {
+                emp.setSalary(s);
+            } catch (IllegalArgumentException e) {
+                System.out.println("Input: " + s + " -> Exception: " + e.getMessage());
+            }
+        }
+    }
+}
