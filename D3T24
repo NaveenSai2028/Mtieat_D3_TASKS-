@@ -1,0 +1,34 @@
+import java.util.Scanner;
+
+public class TicketBooking {
+    String passengerName = "Rahul";
+
+    public void displayCharacter(int index) {
+        try {
+            char ch = passengerName.charAt(index);
+            System.out.println("Position " + index + " -> Character: " + ch);
+        } catch (StringIndexOutOfBoundsException e) {
+            System.out.println("Position " + index + " -> Invalid character position! Please enter an index between 0 and " + (passengerName.length() - 1) + ".");
+        }
+    }
+
+    public static void main(String[] args) {
+        TicketBooking booking = new TicketBooking();
+        Scanner scanner = new Scanner(System.in);
+
+        // Ask user to enter a character position
+        System.out.print("Enter a character position (0-4): ");
+        int userIndex = scanner.nextInt();
+        booking.displayCharacter(userIndex);
+
+        // Test cases: 0, 2, 4, 5, and -1
+        System.out.println("\nRunning test cases:");
+        int[] testPositions = {0, 2, 4, 5, -1};
+        for (int pos : testPositions) {
+            booking.displayCharacter(pos);
+        }
+
+        scanner.close();
+    }
+}
+```[cite: 25]
