@@ -1,0 +1,24 @@
+public class StudentProfile {
+    String studentName = null;
+
+    public void checkNameLength() {
+        try {
+            int len = studentName.length();
+            System.out.println("Student name: " + studentName + ", Length: " + len);
+        } catch (NullPointerException e) {
+            System.out.println("Student name is not available");
+        }
+    }
+
+    public static void main(String[] args) {
+        StudentProfile profile = new StudentProfile();
+
+        // Test with null name
+        profile.checkNameLength();
+
+        // Test with a valid student name
+        profile.studentName = "Naveen Sai";
+        profile.checkNameLength();
+    }
+}
+```[cite: 25]
