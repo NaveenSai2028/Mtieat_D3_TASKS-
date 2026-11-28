@@ -1,0 +1,77 @@
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class StudentRegistration {
+    String studentName;
+    int age;
+    String marks;
+    String[] subjects = {"Java", "Database", "Algorithms", "Operating Systems"};
+
+    public void registerStudent(String name, int age, String marks, int subjectIndex) {
+        this.studentName = name;
+        this.age = age;
+        this.marks = marks;
+
+        try {
+            // 1. Validate age
+            if (this.age <= 0) {
+                throw new IllegalArgumentException("Age must be greater than zero.");
+            }
+
+            // 2. Access studentName length (throws NullPointerException if null)
+            int nameLength = this.studentName.length();
+
+            // 3. Convert marks String to int (throws NumberFormatException if invalid)
+            int parsedMarks = Integer.parseInt(this.marks);
+
+            // 4. Access subject by index (throws ArrayIndexOutOfBoundsException if invalid)
+            String selectedSubject = this.subjects[subjectIndex];
+
+            System.out.println("Registration Successful!");
+            System.out.println("Name: " + this.studentName + " (Length: " + nameLength + ")");
+            System.out.println("Age: " + this.age);
+            System.out.println("Marks: " + parsedMarks);
+            System.out.println("Selected Subject: " + selectedSubject);
+
+        } catch (NullPointerException e) {
+            System.out.println("Error: Student name cannot be null.");
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Marks must be a valid integer.");
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Error: Invalid subject position selected.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Error: An unexpected error occurred - " + e.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        StudentRegistration reg = new StudentRegistration();
+        Scanner scanner = new Scanner(System.in);
+
+        try {
+            System.out.print("Enter student name: ");
+            String name = scanner.nextLine();
+            if (name.equalsIgnoreCase("null") || name.trim().isEmpty()) {
+                name = null;
+            }
+
+            System.out.print("Enter age: ");
+            int age = scanner.nextInt();
+
+            System.out.print("Enter marks: ");
+            String marks = scanner.next();
+
+            System.out.print("Enter subject position (0-3): ");
+            int subjectPos = scanner.nextInt();
+
+            reg.registerStudent(name, age, marks, subjectPos);
+
+        } catch (InputMismatchException e) {
+            System.out.println("Error: Invalid input format entered.");
+        } finally {
+            scanner.close();
+        }
+    }
+}
