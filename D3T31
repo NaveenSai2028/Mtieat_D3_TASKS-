@@ -1,0 +1,45 @@
+import java.util.Scanner;
+
+public class OrderProcessing {
+    String productName = "Laptop";
+    String quantity = "2";
+    double[] productPrices = {45000, 55000, 65000};
+
+    public void processOrder(String qtyInput, int position) {
+        this.quantity = qtyInput;
+        try {
+            int parsedQuantity = Integer.parseInt(this.quantity);
+            double productPrice = this.productPrices[position];
+            double totalPrice = parsedQuantity * productPrice;
+
+            System.out.println("Product: " + this.productName);
+            System.out.println("Quantity: " + parsedQuantity);
+            System.out.println("Unit Price: " + productPrice);
+            System.out.println("Total Price: " + totalPrice);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid quantity entered: " + this.quantity);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Invalid product position: " + position);
+        } finally {
+            System.out.println("Order Processing Completed\n");
+        }
+    }
+
+    public static void main(String[] args) {
+        OrderProcessing order = new OrderProcessing();
+        Scanner scanner = new Scanner(System.in);
+
+        // User input prompt
+        System.out.print("Enter a product position (0-2): ");
+        int userPosition = scanner.nextInt();
+        order.processOrder(order.quantity, userPosition);
+
+        // Test cases
+        order.processOrder("2", 0);
+        order.processOrder("abc", 1);
+        order.processOrder("3", 5);
+
+        scanner.close();
+    }
+}
+```[cite: 25]
