@@ -1,0 +1,33 @@
+class Manager {
+    public void displayRole() {
+        System.out.println("Role: Manager");
+    }
+}
+
+class Developer {
+    public void displayRole() {
+        System.out.println("Role: Developer");
+    }
+}
+
+public class EmployeeRoleManagement {
+    public static void castToManager(Object obj) {
+        try {
+            Manager mgr = (Manager) obj;
+            mgr.displayRole();
+        } catch (ClassCastException e) {
+            System.out.println("Invalid Employee Role Conversion");
+        }
+    }
+
+    public static void main(String[] args) {
+        // Test 1: Casting a Developer object to Manager
+        Object devObj = new Developer();
+        castToManager(devObj);
+
+        // Test 2: Casting a Manager object to Manager
+        Object mgrObj = new Manager();
+        castToManager(mgrObj);
+    }
+}
+```[cite: 25]
